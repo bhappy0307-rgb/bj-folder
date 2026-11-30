@@ -72,6 +72,10 @@
   .price b{display:block;font-family:var(--serif);font-weight:700;font-size:1.75rem;line-height:1.2;color:var(--crust)}
   .price span{display:block;color:var(--soft);font-size:1rem}
 
+  .pick-btn{display:block;width:100%;min-height:52px;margin-top:18px;padding:0 16px;border:2px solid var(--ink);border-radius:10px;background:var(--glow);color:var(--ink);font:inherit;font-weight:700;font-size:1.0625rem;cursor:pointer}
+  .pick-btn:hover{background:#F09A48}
+  .pick-btn:active{transform:translateY(1px)}
+  .pick-out{min-height:2.6em;margin-top:10px;font-family:var(--serif);font-weight:700;font-size:1.375rem;line-height:1.5;color:var(--crust)}
   .jump{display:flex;flex-wrap:wrap;gap:8px;margin:28px 0 8px;list-style:none}
   .jump a{display:flex;align-items:center;min-height:44px;padding:0 16px;border:1.5px solid var(--crust);border-radius:999px;text-decoration:none;font-weight:500;color:var(--crust)}
   .jump a:hover{background:var(--dough)}
@@ -255,6 +259,8 @@
         <h1>통밀 깜빠뉴</h1>
         <p class="price"><b>7,500원</b><span>반 덩이 4,000원</span></p>
       </div>
+      <button class="pick-btn" id="pickBtn" type="button">오늘 뭐 먹지?</button>
+      <p class="pick-out" id="pickOut" role="status"></p>
     </div>
 
     <ul class="jump" aria-label="바로가기">
@@ -379,6 +385,16 @@
   for(var i=0;i<rows.length;i++){
     if(rows[i].getAttribute('data-d').split(',').indexOf(String(d))>-1)rows[i].classList.add('is-today');
   }
+
+  // 오늘 뭐 먹지?: 메뉴 4가지 중 하나, 연달아 같은 빵은 나오지 않음
+  var menuItems=document.querySelectorAll('#menu .menu > li'),pickBtn=document.getElementById('pickBtn'),pickOut=document.getElementById('pickOut'),lastPick=-1;
+  pickBtn.addEventListener('click',function(){
+    var n=Math.floor(Math.random()*(menuItems.length-1));
+    if(n>=lastPick&&lastPick>-1)n++;
+    lastPick=n;
+    var li=menuItems[n];
+    pickOut.textContent=li.querySelector('.name').firstChild.textContent.trim()+' '+li.querySelector('.won').textContent;
+  });
 })();
 </script>
 </body>

@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>밀알 베이커리 | 동네 빵집</title>
+<style>
+  :root{
+    --cream:#fff8ee; --brown:#5a3a22; --wheat:#d9a441; --crust:#b9692f; --soft:#f4e3c8;
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  html{scroll-behavior:smooth}
+  body{font-family:"Noto Serif KR","Malgun Gothic","Apple SD Gothic Neo",serif;color:var(--brown);background:var(--cream);line-height:1.7}
+  a{color:inherit;text-decoration:none}
+  nav{position:sticky;top:0;z-index:10;background:rgba(255,248,238,.92);backdrop-filter:blur(6px);
+      display:flex;justify-content:space-between;align-items:center;padding:14px 6vw;border-bottom:1px solid var(--soft)}
+  nav .logo{font-weight:700;font-size:1.2rem}
+  nav ul{display:flex;gap:24px;list-style:none;font-size:.95rem}
+  nav a:hover{color:var(--crust)}
+  .hero{text-align:center;padding:100px 6vw 90px;background:
+        radial-gradient(circle at 20% 20%,#fff1d6 0,transparent 45%),
+        radial-gradient(circle at 80% 80%,#f7dcb0 0,transparent 45%),var(--soft)}
+  .hero .emoji{font-size:4rem}
+  .hero h1{font-size:clamp(2rem,6vw,3.4rem);margin:12px 0}
+  .hero p{max-width:520px;margin:0 auto 28px;font-size:1.05rem}
+  .btn{display:inline-block;background:var(--crust);color:#fff;padding:12px 30px;border-radius:999px;font-weight:700;transition:.2s}
+  .btn:hover{background:var(--brown);transform:translateY(-2px)}
+  section{padding:80px 6vw}
+  h2{text-align:center;font-size:1.9rem;margin-bottom:8px}
+  .sub{text-align:center;color:var(--crust);margin-bottom:44px}
+  .about{max-width:760px;margin:0 auto;text-align:center}
+  .about p+p{margin-top:14px}
+  .menu{background:#fff}
+  .cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:22px;max-width:1000px;margin:0 auto}
+  .card{background:var(--cream);border:1px solid var(--soft);border-radius:18px;padding:28px 20px;text-align:center;transition:.2s}
+  .card:hover{transform:translateY(-6px);box-shadow:0 10px 24px rgba(90,58,34,.12)}
+  .card .e{font-size:2.8rem}
+  .card h3{margin:8px 0 4px}
+  .card p{font-size:.9rem;opacity:.85}
+  .card .price{margin-top:10px;font-weight:700;color:var(--crust)}
+  .info{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:22px;max-width:900px;margin:0 auto}
+  .box{background:#fff;border-radius:18px;padding:28px;border:1px solid var(--soft)}
+  .box h3{margin-bottom:10px;color:var(--crust)}
+  .box li{list-style:none;padding:3px 0}
+  footer{text-align:center;padding:34px 6vw;background:var(--brown);color:var(--soft);font-size:.9rem}
+  @media(max-width:600px){nav ul{gap:14px;font-size:.85rem}section{padding:60px 6vw}}
+</style>
+</head>
+<body>
+
+<nav>
+  <a class="logo" href="#top">🌾 밀알 베이커리</a>
+  <ul>
+    <li><a href="#about">소개</a></li>
+    <li><a href="#menu">대표 메뉴</a></li>
+    <li><a href="#visit">오시는 길</a></li>
+  </ul>
+</nav>
+
+<header class="hero" id="top">
+  <div class="emoji">🥐</div>
+  <h1>매일 아침, 갓 구운 행복</h1>
+  <p>우리 동네 골목에서 20년째 한결같이<br>정직한 재료로 빵을 굽습니다.</p>
+  <a class="btn" href="#menu">오늘의 빵 보기</a>
+</header>
+
+<section id="about">
+  <h2>우리 빵집 이야기</h2>
+  <p class="sub">천천히, 정직하게</p>
+  <div class="about">
+    <p>밀알 베이커리는 새벽 4시, 반죽을 치대는 소리로 하루를 시작합니다.<br>
+       국산 밀과 천연 발효종, 버터와 우유는 신선한 것만 사용해요.</p>
+    <p>화려하진 않아도 먹을수록 편안한 빵.<br>
+       이웃의 아침 식탁과 아이들의 간식이 되는 빵집이 되고 싶습니다.</p>
+  </div>
+</section>
+
+<section class="menu" id="menu">
+  <h2>대표 메뉴</h2>
+  <p class="sub">매일 직접 굽는 인기 빵</p>
+  <div class="cards">
+    <div class="card"><div class="e">🍞</div><h3>천연발효 식빵</h3><p>쫄깃하고 담백한 우리 집 대표 식빵</p><div class="price">5,500원</div></div>
+    <div class="card"><div class="e">🥐</div><h3>버터 크루아상</h3><p>겹겹이 바삭, 고소한 버터 풍미</p><div class="price">3,800원</div></div>
+    <div class="card"><div class="e">🥯</div><h3>통밀 베이글</h3><p>쫀득한 식감, 크림치즈와 찰떡</p><div class="price">3,500원</div></div>
+    <div class="card"><div class="e">🍰</div><h3>생크림 케이크</h3><p>부드러운 시트와 가벼운 생크림</p><div class="price">조각 5,000원</div></div>
+  </div>
+</section>
+
+<section id="visit">
+  <h2>오시는 길</h2>
+  <p class="sub">언제든 편하게 들러 주세요</p>
+  <div class="info">
+    <div class="box">
+      <h3>🕗 영업시간</h3>
+      <ul>
+        <li>평일 07:30 – 20:00</li>
+        <li>토·일 08:00 – 18:00</li>
+        <li>매주 월요일 휴무</li>
+      </ul>
+    </div>
+    <div class="box">
+      <h3>📍 위치 · 연락처</h3>
+      <ul>
+        <li>OO시 OO동 123-4 (예시 주소)</li>
+        <li>☎ 000-0000-0000</li>
+        <li>단체·케이크 예약 환영</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<footer>
+  © 2026 밀알 베이커리 · 빵은 소진 시 조기 마감될 수 있어요.
+</footer>
+
+</body>
+</html>

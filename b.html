@@ -1,0 +1,382 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>밀담 | 망원동 골목 4평 빵집</title>
+<meta name="description" content="사장님 혼자 새벽 4시에 반죽하는 망원동 골목의 작은 빵집 밀담. 12시간 숙성한 통밀 깜빠뉴.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;700&family=Noto+Serif+KR:wght@600;800&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --ink:#1b2328;          /* 짙은 먹색 */
+    --slate:#26343d;        /* 헤더·하단바: 오븐 철판 색 */
+    --paper:#f1f4f5;        /* 밀가루 묻은 스테인리스 작업대 */
+    --white:#ffffff;
+    --crust:#9a3f14;        /* 통밀 껍질 */
+    --crust-dark:#7c3010;
+    --muted:#4a5860;
+    --line:#c9d2d6;
+    --mint:#d9e4e2;
+    --serif:"Noto Serif KR","Batang","AppleMyungjo",serif;
+    --sans:"Noto Sans KR","Malgun Gothic","Apple SD Gothic Neo",sans-serif;
+    --bar-h:76px;
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  html{scroll-behavior:smooth;scroll-padding-top:68px}
+  body{
+    font-family:var(--sans);font-size:16px;line-height:1.7;color:var(--ink);background:var(--paper);
+    padding-bottom:calc(var(--bar-h) + 24px + env(safe-area-inset-bottom));
+    overflow-x:hidden;
+  }
+  h1,h2,h3,p,li,dt,dd,a,button{word-break:keep-all;overflow-wrap:anywhere}
+  a{color:inherit;text-decoration:none}
+  button{font:inherit;color:inherit;cursor:pointer}
+  :focus-visible{outline:3px solid var(--crust);outline-offset:2px}
+  .wrap{width:100%;max-width:560px;margin:0 auto;padding:0 20px}
+  svg.ico{width:22px;height:22px;flex:none;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+
+  /* 헤더 */
+  header.top{position:sticky;top:0;z-index:30;background:var(--slate);color:#fff}
+  header.top .wrap{display:flex;align-items:center;justify-content:space-between;min-height:60px}
+  .brand{display:flex;align-items:center;gap:12px;min-height:44px}
+  .mark{width:40px;height:40px;border:2px solid #fff;display:grid;place-items:center;font-family:var(--serif);font-weight:800;font-size:1.25rem;line-height:1}
+  .brand b{font-family:var(--serif);font-weight:800;font-size:1.4rem;letter-spacing:.04em}
+  .burger{width:48px;height:48px;background:none;border:0;display:grid;place-items:center;margin-right:-8px}
+  .burger span,.burger span::before,.burger span::after{display:block;width:24px;height:2px;background:#fff;content:"";position:relative}
+  .burger span::before{position:absolute;top:-8px}
+  .burger span::after{position:absolute;top:8px}
+  #drawer{display:none;background:var(--slate);border-top:1px solid #3d4e59}
+  #drawer.open{display:block}
+  #drawer a{display:flex;align-items:center;min-height:52px;padding:0 20px;color:#fff;border-bottom:1px solid #3d4e59}
+
+  /* 영업 상태 박스 */
+  .status{display:flex;align-items:center;gap:16px;margin:20px 0 28px;padding:16px 18px;border:3px solid var(--ink);background:var(--white)}
+  .dot{width:20px;height:20px;border-radius:50%;background:var(--ink);flex:none}
+  .status.open .dot{background:#1d7a52;box-shadow:0 0 0 4px #bfe3d1}
+  .status h2{font-family:var(--serif);font-weight:800;font-size:1.65rem;line-height:1.25}
+  .status p{color:var(--muted)}
+
+  /* 오늘의 대표 빵 */
+  .today-head{display:flex;justify-content:space-between;align-items:baseline;gap:12px;margin-bottom:10px}
+  .today-head h2{font-size:1rem;font-weight:700}
+  .today-head span{color:var(--muted)}
+  .photo{display:block;width:100%;aspect-ratio:6/5;background:var(--mint);border:1px solid var(--line)}
+  .pname{display:flex;justify-content:space-between;align-items:baseline;gap:12px;margin-top:16px}
+  .pname h1{font-family:var(--serif);font-weight:800;font-size:1.65rem;line-height:1.3}
+  .pname .price{font-weight:700;font-size:1.2rem;color:var(--crust);white-space:nowrap}
+  .oneline{margin-top:4px;color:var(--muted)}
+  .jump{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin:20px 0 40px}
+  .jump a{display:flex;align-items:center;justify-content:center;min-height:48px;padding:0 2px;border:1.5px solid var(--ink);border-radius:6px;background:var(--white);font-size:1rem;font-weight:500;white-space:nowrap}
+  .jump a:active{background:var(--mint)}
+
+  /* 섹션 */
+  section.blk{padding:44px 0;border-top:1px solid var(--line)}
+  section.blk h2.t{font-family:var(--serif);font-weight:800;font-size:1.6rem;line-height:1.3;margin-bottom:18px}
+  .about p+p{margin-top:12px}
+  .about .story{display:grid;gap:14px;border-left:4px solid var(--crust);padding-left:16px;margin-top:20px;color:var(--muted)}
+
+  /* 메뉴 2x2 */
+  .grid{display:grid;grid-template-columns:1fr 1fr;gap:20px 14px;list-style:none}
+  .grid .photo{aspect-ratio:1/1}
+  .grid h3{margin-top:8px;font-size:1rem;font-weight:700;line-height:1.4}
+  .grid .pr{color:var(--muted)}
+  .btn{display:flex;align-items:center;justify-content:center;gap:8px;min-height:52px;padding:0 16px;border-radius:6px;font-weight:700;font-size:1rem;border:2px solid var(--ink);background:var(--white);width:100%}
+  .btn.solid{background:var(--slate);color:#fff;border-color:var(--slate)}
+  .btn.line:active,.btn.solid:active{opacity:.85}
+  .all{margin-top:24px}
+
+  /* 영업시간 */
+  .hours{list-style:none;border:1px solid var(--line);background:var(--white)}
+  .hours li{display:flex;justify-content:space-between;gap:12px;padding:14px 16px;border-bottom:1px solid var(--line)}
+  .hours li:last-child{border-bottom:0}
+  .hours li.today{background:var(--mint);border:3px solid var(--ink);font-weight:700;margin:-1px}
+  .hours li.today + li{border-top:0}
+  .note{margin-top:14px;color:var(--muted)}
+
+  /* 오시는 길 */
+  .map{display:block;width:100%;aspect-ratio:4/3;background:var(--mint);border:1px solid var(--line)}
+  .addr{margin-top:16px}
+  .addr b{display:block;font-size:1.05rem}
+  .addr p{color:var(--muted)}
+  .tel{display:inline-flex;align-items:center;min-height:44px;min-width:44px;font-weight:700;color:var(--crust);text-decoration:underline;text-underline-offset:3px}
+  .two{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:18px}
+  #copyMsg{min-height:1.7em;margin-top:8px;color:var(--crust);font-weight:700}
+
+  footer{background:var(--slate);color:#d6e0e5;padding:28px 0 32px}
+  footer b{display:block;font-family:var(--serif);font-size:1.15rem;color:#fff;margin-bottom:6px}
+  footer p{font-size:1rem}
+
+  /* 하단 고정 버튼 */
+  .bar{position:fixed;left:0;right:0;bottom:0;z-index:40;background:#e9eef0;border-top:3px solid var(--ink);padding:12px 0 calc(12px + env(safe-area-inset-bottom))}
+  .bar .wrap{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+  .bar a{display:flex;align-items:center;justify-content:center;gap:8px;min-height:52px;border:2px solid var(--ink);border-radius:6px;font-weight:700;font-size:1.05rem}
+  .bar a.call{background:var(--crust);border-color:var(--crust-dark);color:#fff}
+  .bar a.go{background:var(--white)}
+
+  .hnav{display:none}
+  @media(min-width:700px){.wrap{max-width:640px}}
+
+  /* 넓은 화면 */
+  @media(min-width:1000px){
+    body{padding-bottom:0}
+    html{scroll-padding-top:84px}
+    .bar,.burger,#drawer,.jump{display:none!important}
+    header.top .wrap,footer .wrap{max-width:1200px;padding:0 40px}
+    header.top .wrap{min-height:76px}
+    .hnav{display:flex;align-items:center;gap:4px}
+    .hnav a{display:flex;align-items:center;gap:8px;min-height:48px;padding:0 16px;font-weight:500;font-size:1.0625rem;border-radius:6px}
+    .hnav a:hover{background:#34454f}
+    .hnav .hbtn{font-weight:700;border:2px solid #fff;margin-left:8px;padding:0 20px}
+    .hnav .hbtn.call{background:var(--crust);border-color:var(--crust);margin-left:20px}
+    .hnav .hbtn.call:hover{background:var(--crust-dark)}
+    .hnav .hbtn.go:hover{background:#fff;color:var(--slate)}
+
+    main{max-width:1200px;margin:0 auto;padding:0 40px;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);column-gap:72px}
+    main .wrap{max-width:none;padding:0}
+    #top-hero{padding-top:40px;padding-bottom:56px}
+    .status{margin:0 0 28px}
+    section.blk{padding:64px 0}
+    section.about{border-top:0;align-self:center;padding:40px 0 56px}
+    section.about .wrap{max-width:34rem}
+    section.about p{font-size:1.1875rem;line-height:1.85}
+    section.about h2.t{font-size:2rem;margin-bottom:22px}
+    #menu,#hours,#visit{border-top:1px solid var(--line)}
+    #menu{grid-column:1 / -1}
+    .grid{grid-template-columns:repeat(4,1fr);gap:24px}
+    .all{max-width:320px}
+    #hours .hours,#hours .note{max-width:34rem}
+    #visit .addr p,#visit .addr b{max-width:34rem}
+    .map{aspect-ratio:16/9}
+    .two{max-width:34rem}
+  }
+  @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+
+<!-- 빵 그림 (사진 대신 쓰는 일러스트) -->
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <defs>
+    <symbol id="campagne" viewBox="0 0 240 200">
+      <ellipse cx="120" cy="170" rx="92" ry="12" fill="#26343d" opacity=".18"/>
+      <path d="M26 122C26 66 68 34 120 34s94 32 94 88c0 26-20 46-46 46H72c-26 0-46-20-46-46Z" fill="#6e3414"/>
+      <path d="M36 120C36 72 74 46 120 46s84 26 84 74c0 20-16 36-38 36H74c-22 0-38-16-38-36Z" fill="#a8581f"/>
+      <path d="M62 78c20-20 76-28 116 0" stroke="#e9dcc6" stroke-width="9" stroke-linecap="round" fill="none" opacity=".92"/>
+      <path d="M78 66l-14 62M112 58l-6 74M148 58l8 74M178 68l14 58" stroke="#f1e6d2" stroke-width="7" stroke-linecap="round" opacity=".9"/>
+      <g fill="#6e3414" opacity=".55"><circle cx="90" cy="108" r="3"/><circle cx="132" cy="100" r="3"/><circle cx="166" cy="116" r="3"/><circle cx="108" cy="130" r="3"/></g>
+    </symbol>
+    <symbol id="rye" viewBox="0 0 240 200">
+      <ellipse cx="120" cy="170" rx="86" ry="11" fill="#26343d" opacity=".18"/>
+      <ellipse cx="120" cy="116" rx="92" ry="54" fill="#3d2414"/>
+      <ellipse cx="120" cy="108" rx="82" ry="46" fill="#5b3820"/>
+      <path d="M62 96c36-22 80-22 116 0" stroke="#d9cdb8" stroke-width="7" stroke-linecap="round" fill="none"/>
+      <g fill="#8a3a52"><ellipse cx="84" cy="116" rx="9" ry="6"/><ellipse cx="124" cy="124" rx="9" ry="6"/><ellipse cx="160" cy="112" rx="9" ry="6"/></g>
+    </symbol>
+    <symbol id="ciabatta" viewBox="0 0 240 200">
+      <ellipse cx="120" cy="164" rx="100" ry="10" fill="#26343d" opacity=".18"/>
+      <path d="M18 122c0-34 40-52 102-52s102 18 102 52c0 22-30 36-102 36S18 144 18 122Z" fill="#b3702c"/>
+      <path d="M30 116c0-26 36-38 90-38s90 12 90 38c0 14-30 26-90 26s-90-12-90-26Z" fill="#d49a52"/>
+      <g fill="#6f7a2c"><circle cx="82" cy="112" r="6"/><circle cx="124" cy="104" r="6"/><circle cx="164" cy="116" r="6"/></g>
+      <g fill="#1b2328"><circle cx="82" cy="112" r="2.4"/><circle cx="124" cy="104" r="2.4"/><circle cx="164" cy="116" r="2.4"/></g>
+    </symbol>
+    <symbol id="tin" viewBox="0 0 240 200">
+      <ellipse cx="120" cy="170" rx="86" ry="10" fill="#26343d" opacity=".18"/>
+      <path d="M44 150V90c0-30 22-48 50-42 10-8 42-8 52 0 28-6 50 12 50 42v60c0 6-4 10-10 10H54c-6 0-10-4-10-10Z" fill="#c68a40"/>
+      <path d="M56 142V94c0-22 16-34 38-30 10-6 42-6 52 0 22-4 38 8 38 30v48H56Z" fill="#e6b872"/>
+      <path d="M92 74v62M120 70v66M148 74v62" stroke="#c68a40" stroke-width="6" stroke-linecap="round"/>
+    </symbol>
+  </defs>
+</svg>
+
+<header class="top">
+  <div class="wrap">
+    <a class="brand" href="#top" aria-label="밀담 맨 위로"><span class="mark" aria-hidden="true">밀</span><b>밀담</b></a>
+    <nav class="hnav" aria-label="주 메뉴">
+      <a href="#about">소개</a>
+      <a href="#menu">대표 메뉴</a>
+      <a href="#hours">영업시간</a>
+      <a href="#visit">오시는 길</a>
+      <a class="hbtn call" href="tel:0200000000">
+        <svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2Z"/></svg>전화하기
+      </a>
+      <a class="hbtn go" href="https://map.naver.com/p/search/%EB%A7%9D%EC%9B%90%EB%8F%99%20%EB%B0%80%EB%8B%B4" target="_blank" rel="noopener">
+        <svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s-7-6.2-7-11.5a7 7 0 0 1 14 0C19 14.8 12 21 12 21Z"/><circle cx="12" cy="9.5" r="2.5"/></svg>길찾기
+      </a>
+    </nav>
+    <button class="burger" id="burger" aria-label="메뉴 열기" aria-expanded="false" aria-controls="drawer"><span></span></button>
+  </div>
+  <nav id="drawer" aria-label="바로가기">
+    <a href="#about">밀담 소개</a>
+    <a href="#menu">대표 메뉴</a>
+    <a href="#hours">영업시간</a>
+    <a href="#visit">오시는 길</a>
+  </nav>
+</header>
+
+<main id="top">
+  <div class="wrap" id="top-hero">
+    <div class="status" id="status" role="status">
+      <span class="dot" aria-hidden="true"></span>
+      <div>
+        <h2 id="stTitle">영업 중</h2>
+        <p id="stSub">오늘 오후 6시까지</p>
+      </div>
+    </div>
+
+    <div class="today-head">
+      <h2>오늘의 대표 빵</h2>
+      <span>오전 8시에 구움</span>
+    </div>
+    <svg class="photo" viewBox="0 0 240 200" role="img" aria-label="12시간 숙성한 통밀 깜빠뉴 그림" preserveAspectRatio="xMidYMid slice">
+      <rect width="240" height="200" fill="#d9e4e2"/>
+      <rect y="150" width="240" height="50" fill="#c3d1ce"/>
+      <use href="#campagne" width="240" height="200"/>
+    </svg>
+    <div class="pname">
+      <h1>통밀 깜빠뉴</h1>
+      <span class="price">9,000원</span>
+    </div>
+    <p class="oneline">12시간 숙성해서 시큼하고 고소한, 매일 한 판만 굽는 빵</p>
+
+    <nav class="jump" aria-label="섹션 바로가기">
+      <a href="#about">소개</a>
+      <a href="#menu">대표 메뉴</a>
+      <a href="#hours">영업시간</a>
+      <a href="#visit">오시는 길</a>
+    </nav>
+  </div>
+
+  <section class="blk about" id="about">
+    <div class="wrap">
+      <h2 class="t">밀담 소개</h2>
+      <p>망원동 골목 안쪽, 네 평짜리 작은 가게입니다. 오븐과 작업대, 손님 두세 명이 서면 가득 차는 크기예요.</p>
+      <p>사장님 혼자 새벽 4시에 불을 켜고 반죽을 시작합니다. 통밀 반죽은 12시간을 천천히 숙성시킨 뒤 오전에 구워, 그날 만든 만큼만 내놓습니다.</p>
+      <div class="story">
+        <p>새벽 4시, 반죽 시작</p>
+        <p>12시간 숙성한 통밀 깜빠뉴</p>
+        <p>소진되면 그날 영업 마감</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="blk" id="menu">
+    <div class="wrap">
+      <h2 class="t">대표 메뉴</h2>
+      <ul class="grid">
+        <li>
+          <svg class="photo" viewBox="0 0 240 240" role="img" aria-label="통밀 깜빠뉴 그림"><rect width="240" height="240" fill="#d9e4e2"/><use href="#campagne" y="20" width="240" height="200"/></svg>
+          <h3>통밀 깜빠뉴</h3><p class="pr">9,000원</p>
+        </li>
+        <li>
+          <svg class="photo" viewBox="0 0 240 240" role="img" aria-label="무화과 호밀빵 그림"><rect width="240" height="240" fill="#d9e4e2"/><use href="#rye" y="20" width="240" height="200"/></svg>
+          <h3>무화과 호밀빵</h3><p class="pr">8,500원</p>
+        </li>
+        <li>
+          <svg class="photo" viewBox="0 0 240 240" role="img" aria-label="올리브 치아바타 그림"><rect width="240" height="240" fill="#d9e4e2"/><use href="#ciabatta" y="20" width="240" height="200"/></svg>
+          <h3>올리브 치아바타</h3><p class="pr">4,800원</p>
+        </li>
+        <li>
+          <svg class="photo" viewBox="0 0 240 240" role="img" aria-label="우유 식빵 그림"><rect width="240" height="240" fill="#d9e4e2"/><use href="#tin" y="20" width="240" height="200"/></svg>
+          <h3>우유 식빵</h3><p class="pr">6,000원</p>
+        </li>
+      </ul>
+      <a class="btn all" href="#menu">메뉴 전체 보기</a>
+    </div>
+  </section>
+
+  <section class="blk" id="hours">
+    <div class="wrap">
+      <h2 class="t">영업시간</h2>
+      <ul class="hours" id="hoursList">
+        <li class="today" id="todayRow"><span id="todayLabel">오늘</span><span id="todayTime">07:30 – 18:00</span></li>
+        <li data-d="2,3,4,5"><span>화 – 금</span><span>07:30 – 18:00</span></li>
+        <li data-d="6,0"><span>토 · 일</span><span>08:00 – 16:00</span></li>
+        <li data-d="1"><span>월요일</span><span>휴무</span></li>
+      </ul>
+      <p class="note">빵이 다 나가면 시간보다 일찍 문을 닫아요. 오시기 전 전화로 남은 빵을 물어보셔도 좋습니다.</p>
+    </div>
+  </section>
+
+  <section class="blk" id="visit">
+    <div class="wrap">
+      <h2 class="t">오시는 길</h2>
+      <svg class="map" viewBox="0 0 320 240" role="img" aria-label="망원동 골목 약도">
+        <rect width="320" height="240" fill="#d9e4e2"/>
+        <path d="M0 150H320M0 60H320M90 0V240M230 0V240" stroke="#fff" stroke-width="14"/>
+        <path d="M160 0V150" stroke="#fff" stroke-width="8"/>
+        <rect x="140" y="92" width="40" height="40" fill="#26343d"/>
+        <text x="160" y="119" text-anchor="middle" fill="#fff" font-size="22" font-weight="700" font-family="Noto Serif KR,serif">밀</text>
+        <text x="160" y="156" text-anchor="middle" fill="#26343d" font-size="13" font-weight="700" font-family="Noto Sans KR,sans-serif" dy="20">밀담</text>
+      </svg>
+      <div class="addr">
+        <b id="addrText">서울 마포구 망원동 ○○길 ○○</b>
+        <p>가까운 역(망원역)에서 도보 ○분</p>
+        <p>전화 <a class="tel" href="tel:0200000000">02-000-0000</a></p>
+      </div>
+      <div class="two">
+        <a class="btn solid" href="https://map.naver.com/p/search/%EB%A7%9D%EC%9B%90%EB%8F%99%20%EB%B0%80%EB%8B%B4" target="_blank" rel="noopener">길찾기</a>
+        <button class="btn" id="copyBtn" type="button">주소 복사</button>
+      </div>
+      <p id="copyMsg" role="status"></p>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <b>밀담</b>
+    <p>대표 ○○○ · 사업자등록번호 000-00-00000</p>
+    <p>서울 마포구 망원동 ○○길 ○○ · 02-000-0000</p>
+  </div>
+</footer>
+
+<div class="bar">
+  <div class="wrap">
+    <a class="call" href="tel:0200000000">
+      <svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2Z"/></svg>전화하기
+    </a>
+    <a class="go" href="https://map.naver.com/p/search/%EB%A7%9D%EC%9B%90%EB%8F%99%20%EB%B0%80%EB%8B%B4" target="_blank" rel="noopener">
+      <svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s-7-6.2-7-11.5a7 7 0 0 1 14 0C19 14.8 12 21 12 21Z"/><circle cx="12" cy="9.5" r="2.5"/></svg>길찾기
+    </a>
+  </div>
+</div>
+
+<script>
+(function(){
+  // 햄버거 메뉴
+  var burger=document.getElementById('burger'),drawer=document.getElementById('drawer');
+  burger.addEventListener('click',function(){
+    var o=drawer.classList.toggle('open');
+    burger.setAttribute('aria-expanded',o);
+    burger.setAttribute('aria-label',o?'메뉴 닫기':'메뉴 열기');
+  });
+  drawer.addEventListener('click',function(e){if(e.target.tagName==='A'){drawer.classList.remove('open');burger.setAttribute('aria-expanded',false);}});
+
+  // 영업 상태·오늘 영업시간 (요일별)
+  var H={0:[8,16],1:null,2:[7.5,18],3:[7.5,18],4:[7.5,18],5:[7.5,18],6:[8,16]};
+  var names=['일요일','월요일','화요일','수요일','목요일','금요일','토요일'];
+  function fmt(h){var m=Math.round((h%1)*60),hh=Math.floor(h);return String(hh).padStart(2,'0')+':'+String(m).padStart(2,'0');}
+  function kor(h){var hh=Math.floor(h),m=Math.round((h%1)*60);var ap=hh<12?'오전':'오후';var h12=hh%12||12;return ap+' '+h12+'시'+(m?' '+m+'분':'');}
+  var now=new Date(),d=now.getDay(),t=now.getHours()+now.getMinutes()/60,h=H[d];
+  var st=document.getElementById('status'),tt=document.getElementById('stTitle'),ss=document.getElementById('stSub');
+  document.getElementById('todayLabel').textContent='오늘 ('+names[d]+')';
+  document.getElementById('todayTime').textContent=h?fmt(h[0])+' – '+fmt(h[1]):'휴무';
+  if(h&&t>=h[0]&&t<h[1]){st.classList.add('open');tt.textContent='영업 중';ss.textContent='오늘 '+kor(h[1])+'까지';}
+  else if(h&&t<h[0]){tt.textContent='영업 전';ss.textContent='오늘 '+kor(h[0])+'에 열어요';}
+  else{tt.textContent='영업 종료';ss.textContent=(h?'오늘 영업은 끝났어요':'오늘은 쉬는 날이에요');}
+
+  // 주소 복사
+  var btn=document.getElementById('copyBtn'),msg=document.getElementById('copyMsg');
+  btn.addEventListener('click',function(){
+    var txt=document.getElementById('addrText').textContent;
+    function ok(){msg.textContent='주소를 복사했어요';}
+    function fail(){msg.textContent='복사하지 못했어요. 주소를 길게 눌러 복사해 주세요.';}
+    if(navigator.clipboard&&window.isSecureContext){navigator.clipboard.writeText(txt).then(ok,fail);}
+    else{try{var a=document.createElement('textarea');a.value=txt;a.style.position='fixed';a.style.opacity='0';document.body.appendChild(a);a.select();document.execCommand('copy');document.body.removeChild(a);ok();}catch(e){fail();}}
+  });
+})();
+</script>
+</body>
+</html>

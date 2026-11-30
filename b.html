@@ -67,8 +67,6 @@
   .pname h1{font-family:var(--serif);font-weight:800;font-size:1.65rem;line-height:1.3}
   .pname .price{font-weight:700;font-size:1.2rem;color:var(--crust);white-space:nowrap}
   .oneline{margin-top:4px;color:var(--muted)}
-  .pick{margin-top:16px}
-  .pick-out{min-height:1.7em;margin-top:10px;font-family:var(--serif);font-weight:800;font-size:1.25rem;color:var(--crust)}
   .jump{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin:20px 0 40px}
   .jump a{display:flex;align-items:center;justify-content:center;min-height:48px;padding:0 2px;border:1.5px solid var(--ink);border-radius:6px;background:var(--white);font-size:1rem;font-weight:500;white-space:nowrap}
   .jump a:active{background:var(--mint)}
@@ -242,9 +240,6 @@
     </div>
     <p class="oneline">12시간 숙성해서 시큼하고 고소한, 매일 한 판만 굽는 빵</p>
 
-    <button class="btn solid pick" id="pickBtn" type="button">오늘 뭐 먹지?</button>
-    <p class="pick-out" id="pickOut" role="status"></p>
-
     <nav class="jump" aria-label="섹션 바로가기">
       <a href="#about">소개</a>
       <a href="#menu">대표 메뉴</a>
@@ -380,15 +375,6 @@
     function fail(){msg.textContent='복사하지 못했어요. 주소를 길게 눌러 복사해 주세요.';}
     if(navigator.clipboard&&window.isSecureContext){navigator.clipboard.writeText(txt).then(ok,fail);}
     else{try{var a=document.createElement('textarea');a.value=txt;a.style.position='fixed';a.style.opacity='0';document.body.appendChild(a);a.select();document.execCommand('copy');document.body.removeChild(a);ok();}catch(e){fail();}}
-  });
-
-  // 오늘 뭐 먹지? (대표 메뉴 4가지 중 추천, 연달아 같은 빵 금지)
-  var items=document.querySelectorAll('#menu .grid li'),pickBtn=document.getElementById('pickBtn'),pickOut=document.getElementById('pickOut'),last=-1;
-  pickBtn.addEventListener('click',function(){
-    var i;
-    do{i=Math.floor(Math.random()*items.length);}while(i===last&&items.length>1);
-    last=i;
-    pickOut.textContent=items[i].querySelector('h3').textContent+' · '+items[i].querySelector('.pr').textContent;
   });
 })();
 </script>

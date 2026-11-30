@@ -64,7 +64,8 @@
 
   /* 대표 빵 */
   .signature{margin-top:24px}
-  .board{display:block;width:100%;height:auto;aspect-ratio:16/10;border-radius:14px;background:var(--dough)}
+  .board{display:block;width:100%;height:auto;aspect-ratio:16/10;object-fit:cover;border-radius:14px;background:var(--dough)}
+  .shot{display:block;width:100%;height:auto;aspect-ratio:16/10;object-fit:cover;border-radius:14px;background:var(--dough);margin:22px 0 4px}
   .sig-label{margin-top:18px;color:var(--crust);font-weight:700;font-size:1rem}
   .sig-row{display:flex;justify-content:space-between;align-items:flex-end;gap:12px;margin-top:2px}
   .sig-row h1{font-family:var(--serif);font-weight:900;font-size:2.25rem;line-height:1.2}
@@ -84,6 +85,7 @@
   .sec{padding:48px 0 8px}
   .sec h2{font-family:var(--serif);font-weight:900;font-size:1.75rem;line-height:1.3;margin-bottom:16px}
   .lede{max-width:34em}
+  .shot.crumb{object-position:50% 62%;margin:0 0 20px}
 
   /* 우리 이야기: 시간 순서 */
   .story-head{display:flex;align-items:flex-end;justify-content:space-between;gap:12px}
@@ -156,6 +158,7 @@
     .layout{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,6fr);column-gap:80px;align-items:start}
     .hero{position:sticky;top:80px;padding-bottom:40px}
     .board{aspect-ratio:16/9}
+    .shot{aspect-ratio:2/1}
     .oven-box{margin-top:32px}
     .sig-row h1{font-size:2.75rem}
     .price b{font-size:2rem}
@@ -236,24 +239,7 @@
 
     <!-- 오늘의 대표 빵 -->
     <div class="signature">
-      <svg class="board" viewBox="0 0 320 200" role="img" aria-label="나무 도마 위에 놓인 통밀 깜빠뉴와 밀 이삭 그림" preserveAspectRatio="xMidYMid slice">
-        <rect width="320" height="200" fill="#F3EADC"/>
-        <rect x="18" y="150" width="284" height="26" rx="13" fill="#C99A66"/>
-        <rect x="18" y="150" width="284" height="8" rx="4" fill="#D9B07F"/>
-        <ellipse cx="160" cy="154" rx="104" ry="9" fill="#2B1D14" opacity=".18"/>
-        <path d="M96 150C84 98 116 50 172 50s92 48 80 100c-3 8-12 10-22 10H118c-12 0-20-2-22-10Z" fill="#6E3A19"/>
-        <path d="M106 146C96 102 124 60 172 60s82 42 70 86c-2 4-8 6-16 6H122c-8 0-14-2-16-6Z" fill="#8A4B22"/>
-        <path d="M116 118c4-26 22-46 48-52" stroke="#A8622F" stroke-width="9" stroke-linecap="round" fill="none"/>
-        <g fill="#F6EEE2" opacity=".6">
-          <ellipse cx="150" cy="78" rx="20" ry="6" transform="rotate(-18 150 78)"/>
-          <ellipse cx="204" cy="76" rx="16" ry="5" transform="rotate(16 204 76)"/>
-          <ellipse cx="178" cy="66" rx="10" ry="3.5"/>
-        </g>
-        <path d="M128 134C140 104 176 84 222 88" stroke="#5A2F14" stroke-width="5" stroke-linecap="round" fill="none" opacity=".7"/>
-        <path d="M124 126C138 96 172 78 220 80" stroke="#EAD3AE" stroke-width="10" stroke-linecap="round" fill="none"/>
-        <g transform="translate(24 180) rotate(-84) scale(.85)"><use href="#wheat" width="40" height="120"/></g>
-        <g transform="translate(30 186) rotate(-96) scale(.72)"><use href="#wheat" width="40" height="120"/></g>
-      </svg>
+      <img class="board" src="images/bread.jpg" width="1280" height="853" fetchpriority="high" decoding="async" alt="겉에 밀가루가 뽀얗게 묻은 큼직한 시골빵이 겹겹이 쌓여 있는 모습">
       <p class="sig-label">오늘의 대표 빵</p>
       <div class="sig-row">
         <h1>통밀 깜빠뉴</h1>
@@ -280,6 +266,7 @@
         </div>
         <svg aria-hidden="true"><use href="#wheat" width="34" height="96"/></svg>
       </div>
+      <img class="shot" src="images/oven.jpg" width="1280" height="853" loading="lazy" decoding="async" alt="오븐 안쪽에서 갓 구운 빵들을 긴 나무 손잡이 철판에 올려 꺼내는 모습">
       <ol class="timeline">
         <li><span class="when">전날 저녁</span><p>반죽합니다.</p></li>
         <li><span class="when">12시간</span><p>천천히 숙성합니다.</p></li>
@@ -290,6 +277,7 @@
 
     <section class="sec" id="menu" aria-labelledby="menuT">
       <h2 id="menuT">메뉴와 가격</h2>
+      <img class="shot crumb" src="images/crumb.jpg" width="1280" height="1707" loading="lazy" decoding="async" alt="반으로 자른 빵의 속살. 크고 작은 구멍이 촘촘하게 나 있다">
       <ul class="menu">
         <li class="sig">
           <div class="row"><span class="name">통밀 깜빠뉴<span class="tag">대표 빵</span></span><span class="dots" aria-hidden="true"></span><span class="won">7,500원</span></div>

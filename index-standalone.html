@@ -286,6 +286,7 @@
         <li><div class="row"><span class="name">호밀 무화과 빵</span><span class="dots" aria-hidden="true"></span><span class="won">6,500원</span></div></li>
         <li><div class="row"><span class="name">우유 식빵</span><span class="dots" aria-hidden="true"></span><span class="won">6,000원</span></div></li>
         <li><div class="row"><span class="name">올리브 치아바타</span><span class="dots" aria-hidden="true"></span><span class="won">4,500원</span></div></li>
+        <li class="drink"><div class="row"><span class="name">아메리카노</span><span class="dots" aria-hidden="true"></span><span class="won">3,000원</span></div></li>
       </ul>
     </section>
 
@@ -375,7 +376,7 @@
   }
 
   // 오늘 뭐 먹지?: 메뉴 4가지 중 하나, 연달아 같은 빵은 나오지 않음
-  var menuItems=document.querySelectorAll('#menu .menu > li'),pickBtn=document.getElementById('pickBtn'),pickOut=document.getElementById('pickOut'),lastPick=-1;
+  var menuItems=document.querySelectorAll('#menu .menu > li:not(.drink)'),pickBtn=document.getElementById('pickBtn'),pickOut=document.getElementById('pickOut'),lastPick=-1;
   pickBtn.addEventListener('click',function(){
     var n=Math.floor(Math.random()*(menuItems.length-1));
     if(n>=lastPick&&lastPick>-1)n++;
